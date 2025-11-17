@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instituto CAPTA - Formación Preuniversitaria en Ciencias de la Salud</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Floating Contact Buttons */
+        .floating-contacts {
+            position: fixed;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-decoration: none;
+        }
+
+        .contact-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+        }
+
+        .instagram-btn {
+            background: linear-gradient(135deg, #E4405F, #C13584, #833AB4);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0a2463 0%, #3e78b2 100%);
+            color: white;
+            padding: 100px 20px 80px;
+            text-align: center;
+            position: relative;
+            min-height: 95vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 4.5rem;
+            font-weight: 800;
+            letter-spacing: 10px;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            animation: fadeInDown 1s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: 15px;
+            color: #00ff9f;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            opacity: 0.95;
+            animation: fadeIn 2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.15);
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .chat-preview {
+            background: white;
+            color: #0a2463;
+            padding: 25px 35px;
+            border-radius: 20px;
+            max-width: 550px;
+            margin: 40px auto 0;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            text-align: left;
+            animation: slideUp 1s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chat-preview-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #00ff9f;
+        }
+
+        .chat-avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #3e78b2, #00ff9f);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .chat-preview-message {
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .chat-preview button {
+            background: #00ff9f;
+            color: #0a2463;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 18px;
+            width: 100%;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+        }
+
+        .chat-preview button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,255,159,0.4);
+        }
+
+        /* Info Bar */
+        .info-bar {
+            background: #00ff9f;
+            color: #0a2463;
+            padding: 15px 20px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Why Choose Section */
+        .why-choose {
+            padding: 90px 20px;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            color: #0a2463;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border-color: #00ff9f;
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            color: #0a2463;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* Prices Section */
+        .prices {
+            padding: 90px 20px;
+            background: white;
+        }
+
+        .prices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+
+        .price-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 3px solid #e0e0e0;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .price-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #3e78b2, #00ff9f);
+        }
+
+        .price-card.featured {
+            border-color: #00ff9f;
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #0a2463 0%, #3e78b2 100%);
+            color: white;
+        }
+
+        .price-card.featured h3,
+        .price-card.featured .price-amount,
+        .price-card.featured li {
+            color: white;
+        }
+
+        .price-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .price-badge {
+            background: #00ff9f;
+            color: #0a2463;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .price-card h3 {
+            font-size: 1.8rem;
+            color: #0a2463;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .price-amount {
+            font-size: 3rem;
+            color: #3e78b2;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .price-period {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .price-features {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .price-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .price-features li:before {
+            content: '✓';
+            color: #00ff9f;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .price-btn {
+            background: #00ff9f;
+            color: #0a2463;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .price-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,255,159,0.4);
+        }
+
+        /* Subjects Section */
+        .subjects {
+            padding: 90px 20px;
+            background: #f8f9fa;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+
+        .subject-card {
+            background: linear-gradient(135deg, #0a2463 0%, #3e78b2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0,255,159,0.1) 0%, transparent 70%);
+            transition: all 0.6s;
+            transform: scale(0);
+        }
+
+        .subject-card:hover::before {
+            transform: scale(1);
+        }
+
+        .subject-card:hover {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 20px 40px rgba(62,120,178,0.5);
+        }
+
+        .subject-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subject-card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subject-card p {
+            font-size: 1rem;
+            opacity: 0.95;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subject-duration {
+            background: rgba(0,255,159,0.25);
+            padding: 8px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            color: #00ff9f;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subject-btn {
+            background: #00ff9f;
+            color: #0a2463;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subject-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 20px rgba(0,255,159,0.4);
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 90px 20px;
+            background: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+
+        .testimonial-card {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            position: relative;
+            border-left: 5px solid #00ff9f;
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .testimonial-quote {
+            font-size: 4rem;
+            color: #00ff9f;
+            opacity: 0.2;
+            position: absolute;
+            top: 15px;
+            left: 25px;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+            color: #555;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: #0a2463;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-career {
+            font-size: 0.9rem;
+            color: #3e78b2;
+            margin-top: 5px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #00ff9f 0%, #3e78b2 100%);
+            padding: 90px 20px;
+            text-align: center;
+            color: #0a2463;
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            font-weight: 800;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.7;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            background: #0a2463;
+            color: white;
+            padding: 20px 50px;
+            border: none;
+            border-radius: 35px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(10,36,99,0.3);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(10,36,99,0.5);
+        }
+
+        .cta-btn.secondary {
+            background: white;
+            color: #0a2463;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0a2463;
+            color: white;
+            padding: 60px 20px 30px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: #00ff9f;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p,
+        .footer-section li {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #00ff9f;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Chatbot Widget */
+        .chatbot-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 400px;
+            max-height: 650px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            z-index: 998;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s;
+        }
+
+        .chatbot-widget.minimized {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3e78b2, #00ff9f);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chatbot-widget.minimized .chat-icon {
+            font-size: 2.2rem;
+            color: white;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #0a2463, #3e78b2);
+            color: white;
+            padding: 22px;
+            border-radius: 25px 25px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h3 {
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .online-indicator {
+            width: 10px;
+            height: 10px;
+            background: #00ff9f;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .chatbot-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .minimize-btn, .close-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 0;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .minimize-btn:hover, .close-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 0, 0, 0.3);
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            max-height: 450px;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 18px;
+            display: flex;
+            gap: 12px;
+            animation: messageSlide 0.3s ease;
+        }
+
+        @keyframes messageSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.bot {
+            justify-content: flex-start;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 75%;
+            padding: 14px 20px;
+            border-radius: 20px;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        .message.bot .message-content {
+            background: white;
+            color: #333;
+            border-bottom-left-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #3e78b2, #0a2463);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chatbot-input {
+            padding: 20px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 12px;
+            background: white;
+            border-radius: 0 0 25px 25px;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .chatbot-input input:focus {
+            outline: none;
+            border-color: #00ff9f;
+        }
+
+        .chatbot-input button {
+            background: #00ff9f;
+            color: #0a2463;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .chatbot-input button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 5px 15px rgba(0,255,159,0.4);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .floating-contacts {
+                left: 10px;
+                gap: 10px;
+            }
+
+            .contact-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+
+            .logo {
+                font-size: 3rem;
+                letter-spacing: 6px;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .price-card.featured {
+                transform: scale(1);
+            }
+
+            .chatbot-widget {
+                width: calc(100% - 40px);
+                right: 20px;
+                left: 20px;
+            }
+
+            .chatbot-widget.minimized {
+                width: 60px;
+                height: 60px;
+                left: auto;
+            }
+
+            .cta-section h2 {
+                font-size: 2.2rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Contact Buttons -->
+    <div class="floating-contacts">
+        <a href="https://wa.me/5492615159814" target="_blank" class="contact-btn whatsapp-btn" title="WhatsApp">
+            📱
+        </a>
+        <a href="https://www.instagram.com/captainstituto/" target="_blank" class="contact-btn instagram-btn" title="Instagram">
+            📷
+        </a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="logo">CAPTA</div>
+        <h1>Creado por estudiantes para estudiantes</h1>
+        <p>Instituto de formación educativa preuniversitaria - Academia híbrida digital y presencial que lleva educación de calidad a todo el territorio argentino</p>
+        
+        <div class="hero-badges">
+            <div class="badge">🎓 Validez Nacional</div>
+            <div class="badge">💻 Modalidad Híbrida</div>
+            <div class="badge">👥 Profesores Especializados</div>
+        </div>
+        
+        <div class="chat-preview">
+            <div class="chat-preview-header">
+                <div class="chat-avatar">C</div>
+                <div>
+                    <strong>Asesor CAPTA</strong>
+                    <div style="font-size: 0.8rem; color: #00ff9f;">● En línea</div>
+                </div>
+            </div>
+            <div class="chat-preview-message">
+                ¡Hola! 👋 Soy tu asesor virtual de CAPTA. ¿Listo para dar el paso hacia tu futuro académico? Haceme cualquier pregunta sobre nuestros cursos, precios o modalidades.
+            </div>
+            <button onclick="openChat()">💬 Comenzar conversación</button>
+        </div>
+    </section>
+
+    <!-- Info Bar -->
+    <div class="info-bar">
+        📞 Atención: Lunes a Domingo 8:00 AM - 21:00 PM | 📱 WhatsApp: +54 9 261 515-9814
+    </div>
+
+    <!-- Why Choose Section -->
+    <section class="why-choose">
+        <div class="container">
+            <h2 class="section-title">¿Por qué elegir CAPTA?</h2>
+            <p class="section-subtitle">No solo te enseñamos teoría, te preparamos para tu futuro académico con herramientas reales</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🎥</span>
+                    <h3>Plataforma Virtual Propia</h3>
+                    <p>Todas las clases grabadas por Ángeles, fundadora de CAPTA. Acceso ilimitado a contenido preuniversitario de máxima calidad.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">💬</span>
+                    <h3>Consultas Garantizadas</h3>
+                    <p>Hasta 4 horas mensuales de consulta con profesores especializados. Virtual o presencial, vos elegís.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🌐</span>
+                    <h3>Alcance Nacional</h3>
+                    <p>Metodología híbrida que permite estudiar desde cualquier punto de Argentina con la misma calidad educativa.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">👨‍🏫</span>
+                    <h3>Profesores Expertos</h3>
+                    <p>Estudiantes avanzados y profesionales de la salud activos. Consultas personalizadas cuando las necesites.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h3>Seguimiento Personalizado</h3>
+                    <p>Conocemos tu historia académica y te guiamos en cada paso de tu proceso de aprendizaje.</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🤝</span>
+                    <h3>Comunidad Académica</h3>
+                    <p>Red activa de alumnos y egresados que comparten experiencias, consejos y testimonios reales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prices Section -->
+    <section class="prices">
+        <div class="container">
+            <h2 class="section-title">Inversión en tu futuro</h2>
+            <p class="section-subtitle">Planes flexibles adaptados a tus necesidades académicas</p>
+            <div class="prices-grid">
+                <div class="price-card">
+                    <span class="price-badge">Secundaria</span>
+                    <h3>Clases de Apoyo</h3>
+                    <div class="price-amount">$8.500</div>
+                    <div class="price-period">Por hora de consulta</div>
+                    <ul class="price-features">
+                        <li>Nivel Secundario</li>
+                        <li>Consulta presencial</li>
+                        <li>Materiales incluidos</li>
+                        <li>Profesor especializado</li>
+                        <li>Consultar por modalidad virtual</li>
+                    </ul>
+                    <button class="price-btn" onclick="askAboutPrice('Secundaria')">Consultar disponibilidad</button>
+                </div>
+
+                <div class="price-card featured">
+                    <span class="price-badge">⭐ Más Elegido</span>
+                    <h3>Preuniversitario Completo</h3>
+                    <div class="price-amount">USD 400</div>
+                    <div class="price-period">Pago único + USD 40/mes</div>
+                    <ul class="price-features">
+                        <li>Acceso completo grabado</li>
+                        <li>4 horas de consulta mensual</li>
+                        <li>Virtual o presencial</li>
+                        <li>Material descargable</li>
+                        <li>Certificado de validez nacional</li>
+                        <li>Seguimiento personalizado</li>
+                    </ul>
+                    <button class="price-btn" onclick="askAboutPrice('Preuniversitario')">¡Quiero inscribirme!</button>
+                </div>
+
+                <div class="price-card">
+                    <span class="price-badge">Universitario</span>
+                    <h3>Consultas Avanzadas</h3>
+                    <div class="price-amount">$10.000</div>
+                    <div class="price-period">Por hora de consulta</div>
+                    <ul class="price-features">
+                        <li>Nivel Universitario</li>
+                        <li>Consulta presencial</li>
+                        <li>Materias complejas</li>
+                        <li>Profesores especializados</li>
+                        <li>Consultar por modalidad virtual</li>
+                    </ul>
+                    <button class="price-btn" onclick="askAboutPrice('Universitario')">Consultar disponibilidad</button>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px; color: #666; font-size: 1.05rem;">
+                💳 Medios de pago: Transferencia bancaria, Mercado Pago, Efectivo y Tarjeta de crédito
+            </div>
+        </div>
+    </section>
+
+    <!-- Subjects Section -->
+    <section class="subjects">
+        <div class="container">
+            <h2 class="section-title">Elige tu camino académico</h2>
+            <p class="section-subtitle">Preparación integral en todas las materias clave para ciencias de la salud</p>
+            <div class="subjects-grid">
+                <div class="subject-card" onclick="askAboutSubject('Anatomía')">
+                    <span class="subject-icon">🦴</span>
+                    <h3>Anatomía</h3>
+                    <p>Todo lo que necesitás saber sobre estructuras corporales para aprobar tu cursada</p>
+                    <div class="subject-duration">📅 Formato: 2 clases</div>
+                    <button class="subject-btn">Más info sobre Anatomía</button>
+                </div>
+                <div class="subject-card" onclick="askAboutSubject('Fisiología')">
+                    <span class="subject-icon">❤️</span>
+                    <h3>Fisiología</h3>
+                    <p>Comprendé el funcionamiento del cuerpo humano de forma clara y práctica</p>
+                    <div class="subject-duration">📅 Formato: 2 clases</div>
+                    <button class="subject-btn">Más info sobre Fisiología</button>
+                </div>
+                <div class="subject-card" onclick="askAboutSubject('Bioquímica')">
+                    <span class="subject-icon">🧬</span>
+                    <h3>Bioquímica</h3>
+                    <p>Dominá las bases moleculares de la vida con ejercicios resueltos</p>
+                    <div class="subject-duration">📅 Formato: 2 clases</div>
+                    <button class="subject-btn">Más info sobre Bioquímica</button>
+                </div>
+                <div class="subject-card" onclick="askAboutSubject('Biología')">
+                    <span class="subject-icon">🔬</span>
+                    <h3>Biología</h3>
+                    <p>Fundamentos esenciales de las ciencias biológicas para tu ingreso</p>
+                    <div class="subject-duration">📅 Formato: 2 clases</div>
+                    <button class="subject-btn">Más info sobre Biología</button>
+                </div>
+                <div class="subject-card" onclick="askAboutSubject('Física')">
+                    <span class="subject-icon">⚛️</span>
+                    <h3>Física</h3>
+                    <p>Principios físicos aplicados a las ciencias de la salud simplificados</p>
+                    <div class="subject-duration">📅 Formato: 2 clases</div>
+                    <button class="subject-btn">Más info sobre Física</button>
+                </div>
+                <div class="subject-card" onclick="askAboutSubject('Química')">
+                    <span class="subject-icon">⚗️</span>
+                    <h3>Química</h3>
+                    <p>Todo sobre equilibrio químico y conceptos clave de forma didáctica</p>
+                    <div class="subject-duration">📅 Formato: 2 clases</div>
+                    <button class="subject-btn">Más info sobre Química</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Lo que dicen nuestros estudiantes</h2>
+            <p class="section-subtitle">Historias reales de éxito académico</p>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Gracias a CAPTA aprobé Anatomía en el primer intento. Las clases de Ángeles son súper claras y las consultas semanales me salvaron en los temas más difíciles. ¡100% recomendable!</p>
+                    <p class="testimonial-author">— Martina López</p>
+                    <p class="testimonial-career">Estudiante de Medicina - UNCuyo</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Vivo en el interior y poder acceder a contenido de calidad desde mi casa fue un cambio total. Los profes están siempre disponibles y el seguimiento es personalizado. Aprobé ingreso sin problemas.</p>
+                    <p class="testimonial-author">— Juan Cruz Fernández</p>
+                    <p class="testimonial-career">Estudiante de Enfermería - UDA</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">La metodología híbrida de CAPTA me permitió combinar clases virtuales con consultas presenciales. Química siempre fue mi materia más difícil y finalmente la entendí y aprobé.</p>
+                    <p class="testimonial-author">— Sofía Ramírez</p>
+                    <p class="testimonial-career">Aspirante a Odontología</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>¿Listo para comenzar tu camino académico?</h2>
+            <p>Hablá con nuestro asesor virtual para resolver todas tus dudas. Si no puede ayudarte, te comunicará directamente con el equipo de CAPTA.</p>
+            <div class="cta-buttons">
+                <button class="cta-btn" onclick="openChat()">💬 Hablar con el Asesor Virtual</button>
+                <a href="https://wa.me/5492615159814" target="_blank" class="cta-btn secondary">📱 Contactar por WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content container">
+            <div class="footer-section">
+                <h3>CAPTA Instituto</h3>
+                <p>Formación preuniversitaria de excelencia en ciencias de la salud.</p>
+                <p><strong>Estudiantes para estudiantes</strong></p>
+            </div>
+            <div class="footer-section">
+                <h3>Materias</h3>
+                <ul>
+                    <li>Anatomía</li>
+                    <li>Fisiología</li>
+                    <li>Bioquímica</li>
+                    <li>Biología</li>
+                    <li>Física</li>
+                    <li>Química</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>📱 WhatsApp: +54 9 261 515-9814</p>
+                <p>📷 Instagram: @captainstituto</p>
+                <p>⏰ Lunes a Domingo</p>
+                <p>🕐 8:00 AM - 21:00 PM</p>
+            </div>
+            <div class="footer-section">
+                <h3>Información</h3>
+                <ul>
+                    <li>Certificados validez nacional</li>
+                    <li>Modalidad presencial y virtual</li>
+                    <li>Medios de pago flexibles</li>
+                    <li>Consultas garantizadas</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 CAPTA Instituto Educativo. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Chatbot Widget -->
+    <div class="chatbot-widget minimized" id="chatbot">
+        <div class="chat-icon" onclick="toggleChat()">💬</div>
+        <div class="chatbot-header" style="display: none;">
+            <h3>
+                <span>🤖</span> 
+                Asesor CAPTA
+                <span class="online-indicator"></span>
+            </h3>
+            <div class="chatbot-controls">
+                <button class="minimize-btn" onclick="toggleChat()" title="Minimizar">−</button>
+                <button class="close-btn" onclick="closeChat()" title="Cerrar">×</button>
+            </div>
+        </div>
+        <div class="chatbot-messages" id="chatMessages" style="display: none;"></div>
+        <div class="chatbot-input" style="display: none;">
+            <input type="text" id="userInput" placeholder="Escribe tu pregunta..." onkeypress="handleEnter(event)">
+            <button onclick="sendMessage()">Enviar</button>
+        </div>
+    </div>
+
+    <script>
+        let chatOpen = false;
+        let waitingForEmail = false;
+        let currentSubject = null;
+        let currentPrice = null;
+
+        function toggleChat() {
+            const chatbot = document.getElementById('chatbot');
+            const header = chatbot.querySelector('.chatbot-header');
+            const messages = chatbot.querySelector('.chatbot-messages');
+            const input = chatbot.querySelector('.chatbot-input');
+            const icon = chatbot.querySelector('.chat-icon');
+
+            chatOpen = !chatOpen;
+
+            if (chatOpen) {
+                chatbot.classList.remove('minimized');
+                header.style.display = 'flex';
+                messages.style.display = 'block';
+                input.style.display = 'flex';
+                icon.style.display = 'none';
+                
+                if (document.getElementById('chatMessages').children.length === 0) {
+                    addBotMessage('¡Hola! 👋 Soy el asesor virtual de CAPTA. Estoy acá para ayudarte con info sobre nuestros cursos, precios y modalidades.<br><br>¿En qué materia estás interesado o qué te gustaría saber?');
+                }
+            } else {
+                chatbot.classList.add('minimized');
+                header.style.display = 'none';
+                messages.style.display = 'none';
+                input.style.display = 'none';
+                icon.style.display = 'flex';
+            }
+        }
+
+        function closeChat() {
+            const chatbot = document.getElementById('chatbot');
+            const header = chatbot.querySelector('.chatbot-header');
+            const messages = chatbot.querySelector('.chatbot-messages');
+            const input = chatbot.querySelector('.chatbot-input');
+            const icon = chatbot.querySelector('.chat-icon');
+
+            chatOpen = false;
+            chatbot.classList.add('minimized');
+            header.style.display = 'none';
+            messages.style.display = 'none';
+            input.style.display = 'none';
+            icon.style.display = 'flex';
+        }
+
+        function openChat() {
+            if (!chatOpen) {
+                toggleChat();
+            }
+        }
+
+        function addBotMessage(text) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message bot';
+            messageDiv.innerHTML = `<div class="message-content">${text}</div>`;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function addUserMessage(text) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message user';
+            messageDiv.innerHTML = `<div class="message-content">${text}</div>`;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function handleEnter(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            
+            if (message === '') return;
+
+            const messageLower = message.toLowerCase();
+            addUserMessage(input.value);
+            input.value = '';
+
+            setTimeout(() => {
+                processMessage(messageLower, message);
+            }, 600);
+        }
+
+        function processMessage(messageLower, originalMessage) {
+            // Manejo de emails
+            if (waitingForEmail) {
+                if (messageLower.includes('@') && messageLower.includes('.')) {
+                    let responseText = `¡Perfecto! ✅ Recibimos tu email: <strong>${originalMessage}</strong><br><br>`;
+                    if (currentSubject) {
+                        responseText += `Nuestro equipo se pondrá en contacto muy pronto con toda la información sobre <strong>${currentSubject}</strong>.`;
+                    } else if (currentPrice) {
+                        responseText += `Te enviaremos detalles completos sobre el plan <strong>${currentPrice}</strong> y opciones de pago.`;
+                    } else {
+                        responseText += `Te contactaremos pronto con toda la información que necesitás sobre CAPTA.`;
+                    }
+                    responseText += '<br><br>¿Hay algo más en lo que pueda ayudarte? 😊';
+                    addBotMessage(responseText);
+                    waitingForEmail = false;
+                    currentSubject = null;
+                    currentPrice = null;
+                } else {
+                    addBotMessage('Por favor, ingresá un email válido para que podamos enviarte la información completa. Por ejemplo: <strong>tunombre@ejemplo.com</strong>');
+                }
+                return;
+            }
+
+            // Saludo inicial
+            if (messageLower.includes('hola') || messageLower.includes('buenas') || messageLower.includes('buen día')) {
+                addBotMessage('¡Hola! 😊 Bienvenido a CAPTA. ¿En qué puedo ayudarte hoy?<br><br>Podés preguntarme sobre:<br>• Materias disponibles<br>• Precios y planes<br>• Modalidades (presencial/virtual)<br>• Horarios de atención');
+                return;
+            }
+
+            // Precios generales
+            if ((messageLower.includes('precio') || messageLower.includes('costo') || messageLower.includes('cuánto') || messageLower.includes('cuanto') || messageLower.includes('vale')) && !messageLower.includes('secundaria') && !messageLower.includes('universitario') && !messageLower.includes('preuniversitario')) {
+                addBotMessage('¡Claro! Te cuento nuestros planes:<br><br><strong>💰 PRECIOS:</strong><br>• <strong>Secundaria:</strong> $8.500 por hora<br>• <strong>Universitario:</strong> $10.000 por hora<br>• <strong>Preuniversitario Completo:</strong> USD 400 (+ USD 40/mes mantenimiento)<br><br>El plan preuniversitario incluye acceso grabado completo + 4hs mensuales de consulta (virtual o presencial).<br><br>¿Te interesa algún plan en particular?');
+                return;
+            }
+
+            // Precio Secundaria
+            if (messageLower.includes('secundaria') || messageLower.includes('secundario')) {
+                addBotMessage('<strong>📚 SECUNDARIA - Clases de Apoyo</strong><br><br>💵 <strong>$8.500 por hora</strong> (presencial)<br><br>✅ Incluye:<br>• Consulta presencial<br>• Materiales de estudio<br>• Profesor especializado<br>• Modalidad virtual disponible (consultar precio)<br><br>¿Te gustaría que te enviemos más info por email?');
+                waitingForEmail = true;
+                currentPrice = 'Secundaria';
+                return;
+            }
+
+            // Precio Universitario
+            if (messageLower.includes('universitario') || messageLower.includes('universidad')) {
+                addBotMessage('<strong>🎓 UNIVERSITARIO - Consultas Avanzadas</strong><br><br>💵 <strong>$10.000 por hora</strong> (presencial)<br><br>✅ Incluye:<br>• Consulta presencial<br>• Materias complejas<br>• Profesores especializados<br>• Modalidad virtual disponible (consultar precio)<br><br>¿Querés recibir el programa completo por email?');
+                waitingForEmail = true;
+                currentPrice = 'Universitario';
+                return;
+            }
+
+            // Precio Preuniversitario
+            if (messageLower.includes('preuniversitario') || messageLower.includes('pre') || messageLower.includes('ingreso') || messageLower.includes('completo')) {
+                addBotMessage('<strong>⭐ PREUNIVERSITARIO COMPLETO</strong> (Más Elegido)<br><br>💵 <strong>USD 400</strong> (pago único) + <strong>USD 40/mes</strong> mantenimiento<br><br>✅ Incluye:<br>• Acceso completo a plataforma grabada<br>• 4 horas consulta mensual<br>• Virtual o presencial (vos elegís)<br>• Material descargable<br>• Certificado validez NACIONAL<br>• Seguimiento personalizado<br><br>¿Te paso toda la info de inscripción por email?');
+                waitingForEmail = true;
+                currentPrice = 'Preuniversitario Completo';
+                return;
+            }
+
+            // Medios de pago
+            if (messageLower.includes('pago') || messageLower.includes('pagar') || messageLower.includes('transferencia') || messageLower.includes('mercado pago')) {
+                addBotMessage('💳 <strong>MEDIOS DE PAGO DISPONIBLES:</strong><br><br>✅ Transferencia bancaria<br>✅ Mercado Pago<br>✅ Efectivo<br>✅ Tarjeta de crédito<br><br>Aceptamos planes flexibles según tu situación. ¿Querés coordinar los detalles?');
+                return;
+            }
+
+            // Consultas y horarios
+            if (messageLower.includes('consulta') || messageLower.includes('horario') || messageLower.includes('atencion') || messageLower.includes('atención')) {
+                addBotMessage('🕐 <strong>HORARIOS DE ATENCIÓN:</strong><br><br>📅 <strong>Lunes a Domingo</strong><br>⏰ 8:00 AM hasta 21:00 PM<br><br>Las consultas incluidas en los planes se coordinan según disponibilidad. ¿Preferís modalidad virtual o presencial?');
+                return;
+            }
+
+            // Modalidad virtual/presencial
+            if (messageLower.includes('virtual') || messageLower.includes('online') || messageLower.includes('presencial') || messageLower.includes('modalidad')) {
+                addBotMessage('🌐 <strong>MODALIDADES DISPONIBLES:</strong><br><br>✅ <strong>Presencial:</strong> Clases cara a cara<br>✅ <strong>Virtual (Zoom):</strong> Desde cualquier lugar de Argentina<br>✅ <strong>Aula Virtual:</strong> Acceso a plataforma grabada<br>✅ <strong>Híbrida:</strong> Combiná ambas<br><br>Nuestro diferencial es que llevamos educación de calidad a TODO el territorio argentino. ¿Qué modalidad preferís?');
+                return;
+            }
+
+            // Certificados
+            if (messageLower.includes('certificado') || messageLower.includes('validez') || messageLower.includes('válido')) {
+                addBotMessage('🎓 <strong>CERTIFICADOS CAPTA:</strong><br><br>✅ <strong>Validez NACIONAL</strong><br>✅ Aceptado en todas las universidades del país<br>✅ Avalado por profesionales<br><br>Nuestros certificados tienen alcance en todo Argentina. ¿Te gustaría ver ejemplos?');
+                return;
+            }
+
+            // WhatsApp
+            if (messageLower.includes('whatsapp') || messageLower.includes('wpp') || messageLower.includes('teléfono') || messageLower.includes('telefono') || messageLower.includes('número') || messageLower.includes('numero')) {
+                addBotMessage('📱 <strong>CONTACTO DIRECTO:</strong><br><br><strong>WhatsApp:</strong> +54 9 261 515-9814<br><br>Podés escribirnos directamente y te respondemos al instante. ¿Preferís que te pase el link para contactarnos?');
+                return;
+            }
+
+            // Instagram
+            if (messageLower.includes('instagram') || messageLower.includes('ig') || messageLower.includes('redes')) {
+                addBotMessage('📷 <strong>REDES SOCIALES:</strong><br><br><strong>Instagram:</strong> <a href="https://www.instagram.com/captainstituto/" target="_blank" style="color: #00ff9f;">@captainstituto</a><br><br>Seguinos para ver testimonios, tips de estudio y novedades del instituto. ¿Querés que te enviemos más info por email?');
+                return;
+            }
+
+            // Materias específicas
+            const materias = {
+                'anatomía': 'Anatomía',
+                'anatomia': 'Anatomía',
+                'fisiología': 'Fisiología',
+                'fisiologia': 'Fisiología',
+                'bioquímica': 'Bioquímica',
+                'bioquimica': 'Bioquímica',
+                'biología': 'Biología',
+                'biologia': 'Biología',
+                'física': 'Física',
+                'fisica': 'Física',
+                'química': 'Química',
+                'quimica': 'Química'
+            };
+
+            for (let key in materias) {
+                if (messageLower.includes(key)) {
+                    currentSubject = materias[key];
+                    addBotMessage(`<strong>📖 ${currentSubject.toUpperCase()}</strong><br><br>✅ Contenido preuniversitario seleccionado<br>✅ Formato: 2 clases<br>✅ Plataforma virtual con clases grabadas<br>✅ Hasta 4hs mensuales de consulta<br>✅ Seguimiento personalizado<br><br>¿Te gustaría recibir el programa completo y costos de ${currentSubject} por email?`);
+                    waitingForEmail = true;
+                    return;
+                }
+            }
+
+            // Información general
+            if (messageLower.includes('información') || messageLower.includes('informacion') || messageLower.includes('info') || messageLower.includes('cursos') || messageLower.includes('materias')) {
+                addBotMessage('📚 <strong>MATERIAS DISPONIBLES:</strong><br><br>🦴 Anatomía<br>❤️ Fisiología<br>🧬 Bioquímica<br>🔬 Biología<br>⚛️ Física<br>⚗️ Química<br><br>Todas preparadas para ingreso a carreras de salud (Medicina, Enfermería, Odontología, etc.).<br><br>¿Tenés alguna materia específica en mente o preferís que te asesore según tu carrera objetivo?');
+                return;
+            }
+
+            // Ángeles / Fundadora
+            if (messageLower.includes('ángeles') || messageLower.includes('angeles') || messageLower.includes('fundadora') || messageLower.includes('quien')) {
+                addBotMessage('👩‍🏫 <strong>SOBRE ÁNGELES:</strong><br><br>Ángeles es la fundadora de CAPTA y quien graba todas las clases de nuestra plataforma virtual.<br><br>Su método de enseñanza es súper claro, práctico y pensado <strong>por estudiantes para estudiantes</strong>.<br><br>¿Querés saber más sobre nuestro equipo docente?');
+                return;
+            }
+
+            // Carreras
+            if (messageLower.includes('medicina') || messageLower.includes('enfermería') || messageLower.includes('enfermeria') || messageLower.includes('odontología') || messageLower.includes('odontologia') || messageLower.includes('carrera')) {
+                addBotMessage('🎓 <strong>PREPARACIÓN PARA CARRERAS DE SALUD:</strong><br><br>En CAPTA preparamos para:<br>• Medicina<br>• Enfermería<br>• Odontología<br>• Tecnicaturas en salud<br><br>Nuestro enfoque está 100% orientado a ciencias de la salud con profesores activos en el área.<br><br>¿Qué carrera te interesa?');
+                return;
+            }
+
+            // Diferencial
+            if (messageLower.includes('diferencial') || messageLower.includes('diferencia') || messageLower.includes('por qué') || messageLower.includes('por que')) {
+                addBotMessage('⭐ <strong>DIFERENCIAL CAPTA:</strong><br><br>1️⃣ <strong>De estudiantes para estudiantes</strong> - Entendemos tus necesidades<br>2️⃣ Profesores que son estudiantes avanzados y profesionales activos<br>3️⃣ Plataforma propia con contenido grabado de calidad<br>4️⃣ Consultas garantizadas cada mes<br>5️⃣ Alcance nacional con modalidad híbrida<br>6️⃣ Certificados con validez en todo el país<br><br>¿Querés conocer testimonios de nuestros alumnos?');
+                return;
+            }
+
+            // Respuesta por defecto
+            addBotMessage('Hmm, no estoy seguro de haber entendido bien tu pregunta. 🤔<br><br>Podés preguntarme sobre:<br>• 💰 Precios y planes<br>• 📚 Materias disponibles<br>• 🌐 Modalidades (virtual/presencial)<br>• 📱 Formas de contacto<br>• 🎓 Certificados<br><br>O si preferís, dejame tu email y nuestro equipo te contacta directamente para resolver todas tus dudas en detalle.');
+            waitingForEmail = true;
+        }
+
+        function askAboutSubject(subject) {
+            openChat();
+            currentSubject = subject;
+            setTimeout(() => {
+                addUserMessage(`Quiero información sobre ${subject}`);
+                setTimeout(() => {
+                    addBotMessage(`<strong>📖 ${subject.toUpperCase()}</strong><br><br>✅ Contenido preuniversitario seleccionado<br>✅ Formato: 2 clases estructuradas<br>✅ Acceso a plataforma virtual con clases grabadas<br>✅ Hasta 4 horas mensuales de consulta (virtual o presencial)<br>✅ Seguimiento personalizado<br>✅ Material descargable<br><br>¿Te gustaría recibir el programa completo y costos de ${subject} por email?`);
+                    waitingForEmail = true;
+                }, 800);
+            }, 500);
+        }
+
+        function askAboutPrice(priceType) {
+            openChat();
+            currentPrice = priceType;
+            setTimeout(() => {
+                addUserMessage(`Quiero información sobre el plan ${priceType}`);
+                setTimeout(() => {
+                    let response = '';
+                    if (priceType === 'Secundaria') {
+                        response = '<strong>📚 SECUNDARIA - Clases de Apoyo</strong><br><br>💵 <strong>$8.500 por hora</strong> (presencial)<br><br>✅ Incluye:<br>• Consulta presencial<br>• Materiales de estudio<br>• Profesor especializado<br>• Modalidad virtual disponible (consultar precio)<br><br>¿Te gustaría que te enviemos más info y disponibilidad por email?';
+                    } else if (priceType === 'Universitario') {
+                        response = '<strong>🎓 UNIVERSITARIO - Consultas Avanzadas</strong><br><br>💵 <strong>$10.000 por hora</strong> (presencial)<br><br>✅ Incluye:<br>• Consulta presencial<br>• Materias complejas<br>• Profesores especializados<br>• Modalidad virtual disponible (consultar precio)<br><br>¿Querés recibir el programa completo y horarios disponibles por email?';
+                    } else if (priceType === 'Preuniversitario') {
+                        response = '<strong>⭐ PREUNIVERSITARIO COMPLETO</strong> (Más Elegido)<br><br>💵 <strong>USD 400</strong> (pago único) + <strong>USD 40/mes</strong> mantenimiento<br><br>✅ Incluye:<br>• Acceso completo a plataforma grabada<br>• 4 horas consulta mensual garantizadas<br>• Virtual o presencial (vos elegís)<br>• Material descargable<br>• Certificado validez NACIONAL<br>• Seguimiento personalizado<br><br>Es nuestro plan más completo. ¿Te paso toda la info de inscripción y formas de pago por email?';
+                    }
+                    addBotMessage(response);
+                    waitingForEmail = true;
+                }, 800);
+            }, 500);
+        }
+    </script>
+</body>
+</html>
